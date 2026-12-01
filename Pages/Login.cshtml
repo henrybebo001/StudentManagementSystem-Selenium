@@ -1,0 +1,268 @@
+﻿@page
+@model StudentManagementSystem.Pages.LoginModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System - Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #172554;
+            color: white;
+            padding: 30px 20px;
+        }
+
+            .sidebar h2 {
+                font-size: 21px;
+                margin-bottom: 45px;
+            }
+
+            .sidebar .sidebar-item {
+                display: block;
+                color: white;
+                text-decoration: none;
+                padding: 14px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                background: #1e3a8a;
+            }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 28px;
+            }
+
+            .header span {
+                font-size: 18px;
+            }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 65vh;
+        }
+
+        .login-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000a;
+            width: 100%;
+            max-width: 460px;
+        }
+
+            .login-card h2 {
+                margin: 0 0 10px;
+                font-size: 25px;
+                color: #1e293b;
+            }
+
+            .login-card .subtitle {
+                color: #64748b;
+                margin-bottom: 30px;
+            }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #1e293b;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #1e3a8a;
+            }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .login-button:hover {
+                background: #172554;
+            }
+
+        .login-footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .login-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        @@media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+                .sidebar h2 {
+                    margin-bottom: 15px;
+                }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .login-container {
+                min-height: 60vh;
+            }
+
+            .login-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>Student System</h2>
+
+        <div class="sidebar-item">
+            Sign In
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <h1>Login</h1>
+            <span>Student Management System</span>
+        </header>
+
+        <section class="login-container">
+
+            <div class="login-card">
+
+                <h2>Welcome Back</h2>
+                <p class="subtitle">
+                    Sign in to access your student dashboard.
+                </p>
+
+                <form method="post">
+
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="form-group">
+                        <label asp-for="Username">
+                            Username
+                        </label>
+
+                        <input asp-for="Username"
+                               class="form-control"
+                               id="username"
+                               placeholder="Enter your username" />
+
+                        <span asp-validation-for="Username"
+                              style="color: #dc2626;">
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password">
+                            Password
+                        </label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control"
+                               id="password"
+                               placeholder="Enter your password" />
+
+                        <span asp-validation-for="Password"
+                              style="color: #dc2626;">
+                        </span>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="login-error" id="login-error">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <button type="submit"
+                            class="login-button"
+                            id="login-button">
+                        Sign In
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
