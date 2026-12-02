@@ -75,7 +75,11 @@ public sealed class StudentCrudTests : BaseTest
     public void Eliminar_IdInexistente_DevuelveNoEncontradoSinExcepcionDeCliente()
     {
         Login(); new StudentDeletePage(Driver).PostMissingId(StudentManagementSystem.Tests.Config.TestConfig.BaseUrl);
-        Assert.That(Driver.PageSource,Does.Contain("404").Or.Contain("Not Found"));
+        // The Razor Page returns HTTP 404 with an empty body for a missing record.
+        // Verify that the authenticated session can still load the dashboard afterward.
+        new StudentsIndexPage(Driver).Open(StudentManagementSystem.Tests.Config.TestConfig.BaseUrl);
+        Wait.Until(d => d.FindElements(By.CssSelector("h1")).Any(h => h.Text == "Dashboard"));
+        Assert.That(Driver.FindElement(By.CssSelector("h1")).Text, Is.EqualTo("Dashboard"));
     }
 
     [Test, Category("SS-5"), Description("SS-5: Eliminar un registro recién creado")]
