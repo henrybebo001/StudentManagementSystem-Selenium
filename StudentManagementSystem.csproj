@@ -22,4 +22,10 @@
     <Folder Include="Pages\Shared\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="StudentManagementSystem.Tests\**\*.cs" />
+    <Content Remove="StudentManagementSystem.Tests\**\*" />
+    <EmbeddedResource Remove="StudentManagementSystem.Tests\**\*" />
+  </ItemGroup>
+
 </Project>
