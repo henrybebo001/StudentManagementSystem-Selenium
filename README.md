@@ -141,3 +141,35 @@ GitHub: [@henrybebo001](https://github.com/henrybebo001)
 ## Repository
 
 [StudentManagementSystem](https://github.com/henrybebo001/StudentManagementSystem)
+
+## Pruebas automatizadas
+
+Las pruebas de interfaz usan **C#**, **NUnit** y **Selenium WebDriver** (ChromeDriver/Selenium Manager), además de ExtentReports. El proyecto principal usa .NET 8 y el proyecto de pruebas .NET 9. Requieren los SDK correspondientes, Google Chrome, una configuración de Supabase válida y credenciales de login configuradas en User Secrets o variables de entorno.
+
+Desde la raíz, inicia la aplicación con:
+
+```bash
+dotnet run --project StudentManagementSystem.csproj --launch-profile https
+```
+
+En otra terminal, ejecuta las pruebas:
+
+```bash
+dotnet test StudentManagementSystem.Tests/StudentManagementSystem.Tests.csproj
+```
+
+Por defecto las pruebas usan `https://localhost:7214`; puedes cambiarlo con `BASE_URL`. Las credenciales se leen de los User Secrets de la app (`Authentication:Username`, `Authentication:Password`) o se sustituyen con `TEST_USERNAME` y `TEST_PASSWORD`; `HEADLESS=true` activa Chrome headless y `SLOW_MO_MS=700` agrega pausas entre interacciones para observar el navegador. Configura también `Supabase:Url` y `Supabase:Key` para la app. No añadas secretos al repositorio.
+
+El reporte HTML queda en `StudentManagementSystem.Tests/Reports/TestReport.html` y las capturas por caso en `StudentManagementSystem.Tests/Screenshots/{Fixture}/`. Ambas ubicaciones se conservan en Git como evidencia.
+
+| Historia | Pruebas incluidas |
+|---|---|
+| SS-1 | Login válido y validación de campos vacíos |
+| SS-2 | Credenciales inválidas y campos vacíos |
+| SS-3 | Alta válida, nombre obligatorio y límites del modelo |
+| SS-4 | Edición válida, correo inválido y carrera de longitud máxima |
+| SS-5 | Eliminación válida, ID inexistente y registro recién creado |
+
+**Enlace Jira:** [Agregar enlace]
+
+**Video de ejecución:** [Agregar enlace]
