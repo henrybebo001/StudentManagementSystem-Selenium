@@ -9,6 +9,8 @@ namespace StudentManagementSystem.Services
 
         Task<Student?> GetStudentById(long id);
 
+        Task<Student?> GetStudentByEnrollmentNumber(string enrollmentNumber);
+
         Task<List<Student>> CreateStudent(Student student);
 
         Task<Student?> UpdateStudent(long id, Student updatedStudent);

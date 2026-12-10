@@ -5,6 +5,7 @@ using StudentManagementSystem.Services;
 
 namespace StudentManagementSystem.Pages
 {
+    [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
     public class CreateModel : PageModel
     {
         private readonly IStudentService _studentService;
@@ -25,6 +26,20 @@ namespace StudentManagementSystem.Pages
         {
             if (!ModelState.IsValid)
             {
+                return Page();
+            }
+
+            var existingStudent = await _studentService.GetStudentByEnrollmentNumber(
+                Student.EnrollmentNumber
+            );
+
+            if (existingStudent != null)
+            {
+                ModelState.AddModelError(
+                    "Student.EnrollmentNumber",
+                    "Enrollment number already exists."
+                );
+
                 return Page();
             }
 

@@ -1,15 +1,31 @@
 using OpenQA.Selenium;
-using StudentManagementSystem.Tests.Helpers;
+using OpenQA.Selenium.Support.UI;
 
 namespace StudentManagementSystem.Tests.Pages;
 
-public sealed class StudentsIndexPage(IWebDriver driver)
+public sealed class StudentsIndexPage
 {
-    public void Open(string baseUrl) { driver.Navigate().GoToUrl(baseUrl.TrimEnd('/') + "/"); BrowserPacer.Pause(driver); }
-    public bool Contains(string text) => driver.PageSource.Contains(text, StringComparison.Ordinal);
+    private readonly IWebDriver _driver;
+    private readonly WebDriverWait _wait;
+
+    public StudentsIndexPage(IWebDriver driver, WebDriverWait? wait = null)
+    {
+        _driver = driver;
+        _wait = wait ?? new WebDriverWait(driver, TimeSpan.FromSeconds(10));
+    }
+
+    public void Open(string baseUrl)
+    {
+        _driver.Navigate().GoToUrl(baseUrl.TrimEnd('/') + "/");
+        _wait.Until(d => d.FindElements(By.CssSelector("h1"))
+            .Any(h => h.Displayed && h.Text == "Dashboard"));
+    }
+
+    public bool Contains(string text) => _driver.PageSource.Contains(text, StringComparison.Ordinal);
+
     public (string name, string matricula, string email, string career)? GetStudentRowByMatricula(string matricula)
     {
-        var row = driver.FindElements(By.CssSelector("tbody tr"))
+        var row = _driver.FindElements(By.CssSelector("tbody tr[data-student-row]"))
             .FirstOrDefault(r => r.Displayed &&
                 r.FindElements(By.CssSelector("[data-enrollment]"))
                     .Any(e => e.GetAttribute("data-enrollment") == matricula));
@@ -25,10 +41,20 @@ public sealed class StudentsIndexPage(IWebDriver driver)
             .GetAttribute("data-enrollment") ?? string.Empty;
         return ($"{cells[1].Text} {cells[2].Text}".Trim(), enrollment, cells[3].Text, cells[4].Text);
     }
+
+    public string? GetStudentIdByMatricula(string matricula)
+    {
+        var row = _driver.FindElements(By.CssSelector("tbody tr[data-student-row]"))
+            .FirstOrDefault(r => r.FindElements(By.CssSelector("[data-enrollment]"))
+                .Any(e => e.GetAttribute("data-enrollment") == matricula));
+        return row?.FindElement(By.CssSelector("[data-id]"))
+            .GetAttribute("data-id");
+    }
+
     public List<(string name, string matricula, string email, string career)> GetAllDisplayedStudents()
     {
-        return driver.FindElements(By.CssSelector("tbody tr"))
-            .Where(r => r.Displayed && r.FindElements(By.CssSelector("td")).Count >= 6)
+        return _driver.FindElements(By.CssSelector("tbody tr[data-student-row]"))
+            .Where(r => r.Displayed)
             .Select(r =>
             {
                 var cells = r.FindElements(By.CssSelector("td"));
@@ -38,13 +64,56 @@ public sealed class StudentsIndexPage(IWebDriver driver)
             })
             .ToList();
     }
-    public IWebElement EditButton(string id) => driver.FindElement(By.Id("edit-student-" + id));
-    public IWebElement DeleteButton(string id) => driver.FindElement(By.Id("delete-student-" + id));
+
+    public bool NoStudentsMessageVisible => _driver.FindElements(By.Id("empty-students-row"))
+        .Any(e => e.Displayed && e.Text.Contains("No hay estudiantes registrados", StringComparison.Ordinal));
+
+    public bool NoSearchResultsVisible => _driver.FindElements(By.Id("search-no-results"))
+        .Any(e => e.Displayed && e.Text.Contains("No se encontraron estudiantes", StringComparison.Ordinal));
+
+    public void Search(string text)
+    {
+        var search = _wait.Until(d => d.FindElement(By.Id("student-search")));
+        if (string.IsNullOrEmpty(text))
+        {
+            search.SendKeys(Keys.Control + "a");
+            search.SendKeys(Keys.Backspace);
+            ((IJavaScriptExecutor)_driver).ExecuteScript(
+                "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
+                search
+            );
+        }
+        else
+        {
+            search.Clear();
+            search.SendKeys(text);
+        }
+        _wait.Until(d => d.FindElement(By.Id("student-search")).GetAttribute("value") == text);
+    }
+
+    public IWebElement EditButton(string id) => _wait.Until(d => d.FindElement(By.Id("edit-student-" + id)));
+    public IWebElement DeleteButton(string id) => _wait.Until(d => d.FindElement(By.Id("delete-student-" + id)));
+    public IWebElement DetailsLink(string id) => _wait.Until(d => d.FindElement(By.Id("view-student-" + id)));
+
     public void Edit(string id, string first, string last, string enrollment, string email, string career)
     {
-        EditButton(id).Click(); BrowserPacer.Pause(driver);
-        foreach (var entry in new[] { ("edit-firstname", first), ("edit-lastname", last), ("edit-enrollment", enrollment), ("edit-email", email), ("edit-career", career) })
-        { var input = driver.FindElement(By.Id(entry.Item1)); input.Clear(); input.SendKeys(entry.Item2); BrowserPacer.Pause(driver); }
-        driver.FindElement(By.Id("save-edit-button")).Click(); BrowserPacer.Pause(driver);
+        EditButton(id).Click();
+        _wait.Until(d => d.FindElement(By.Id("edit-modal")).GetAttribute("class")?.Contains("active") == true);
+        foreach (var (field, value) in new[] { ("edit-firstname", first), ("edit-lastname", last), ("edit-enrollment", enrollment), ("edit-email", email), ("edit-career", career) })
+        {
+            var input = _wait.Until(d => d.FindElement(By.Id(field)));
+            input.Clear();
+            input.SendKeys(value);
+        }
+        _wait.Until(d => d.FindElement(By.Id("save-edit-button")).Displayed);
+        _driver.FindElement(By.Id("save-edit-button")).Click();
+        _wait.Until(d => !d.FindElements(By.Id("edit-modal")).Any(e => e.Displayed && e.GetAttribute("class")?.Contains("active") == true));
+    }
+
+    public void Logout()
+    {
+        _wait.Until(d => d.FindElement(By.Id("logout-button")).Displayed);
+        _driver.FindElement(By.Id("logout-button")).Click();
+        _wait.Until(d => new Uri(d.Url).AbsolutePath.Equals("/Login", StringComparison.OrdinalIgnoreCase));
     }
 }

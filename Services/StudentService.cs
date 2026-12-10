@@ -33,6 +33,16 @@ namespace StudentManagementSystem.Services
             return response.Models.FirstOrDefault();
         }
 
+        public async Task<Student?> GetStudentByEnrollmentNumber(string enrollmentNumber)
+        {
+            var response = await _supabase
+                .From<Student>()
+                .Where(s => s.EnrollmentNumber == enrollmentNumber)
+                .Get();
+
+            return response.Models.FirstOrDefault();
+        }
+
         // Create student
         public async Task<List<Student>> CreateStudent(Student student)
         {

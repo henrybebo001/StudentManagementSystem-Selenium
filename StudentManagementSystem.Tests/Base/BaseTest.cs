@@ -24,7 +24,7 @@ public abstract class BaseTest
         if (TestConfig.Headless) options.AddArgument("--headless=new");
         Driver = new ChromeDriver(options);
         Driver.Manage().Window.Maximize();
-        Driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(2);
+        Driver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
         Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(10));
     }
 
@@ -42,16 +42,16 @@ public abstract class BaseTest
         try { Driver?.Quit(); } finally { Driver?.Dispose(); }
     }
 
-    protected void Go(string path) { Driver.Navigate().GoToUrl(TestConfig.BaseUrl.TrimEnd('/') + path); BrowserPacer.Pause(Driver); }
+    protected void Go(string path)
+    {
+        Driver.Navigate().GoToUrl(TestConfig.BaseUrl.TrimEnd('/') + path);
+        Wait.Until(d => ((IJavaScriptExecutor)d).ExecuteScript("return document.readyState")?.ToString() == "complete");
+    }
     protected void Login()
     {
         Go("/Login");
-        Driver.FindElement(By.Id("username")).SendKeys(TestConfig.Username);
-        BrowserPacer.Pause(Driver);
-        Driver.FindElement(By.Id("password")).SendKeys(TestConfig.Password);
-        BrowserPacer.Pause(Driver);
-        Driver.FindElement(By.Id("login-button")).Click();
-        BrowserPacer.Pause(Driver);
+        var page = new StudentManagementSystem.Tests.Pages.LoginPage(Driver, Wait);
+        page.Submit(TestConfig.Username, TestConfig.Password);
         Wait.Until(d => !new Uri(d.Url).AbsolutePath.Equals("/Login", StringComparison.OrdinalIgnoreCase));
     }
     protected static string Unique() => DateTime.UtcNow.ToString("yyyyMMddHHmmssfff") + Guid.NewGuid().ToString("N")[..6];

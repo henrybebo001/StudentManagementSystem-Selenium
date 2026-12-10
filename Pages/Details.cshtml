@@ -1,0 +1,54 @@
+@page "/Students/Details/{id:long}"
+@model StudentManagementSystem.Pages.DetailsModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Details</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fb; color: #1e293b; }
+        .sidebar { width: 240px; min-height: 100vh; position: fixed; background: #172554; color: white; padding: 30px 20px; box-sizing: border-box; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 14px; margin-bottom: 10px; border-radius: 8px; background: #1e3a8a; }
+        .logout-button { width: 100%; padding: 14px; border: 0; border-radius: 8px; background: #b91c1c; color: white; text-align: left; cursor: pointer; }
+        main { margin-left: 240px; padding: 35px; }
+        .details-card { max-width: 720px; margin: 20px auto; padding: 30px; border-radius: 12px; background: white; box-shadow: 0 3px 12px #0000000a; }
+        dt { margin-top: 18px; color: #64748b; font-weight: 600; }
+        dd { margin: 6px 0 0; }
+        .error { color: #991b1b; background: #fee2e2; border-radius: 8px; padding: 14px; }
+        .back { display: inline-block; margin-top: 24px; color: #1e3a8a; }
+        @@media (max-width: 700px) { .sidebar { width: 100%; min-height: 0; position: relative; } main { margin-left: 0; padding: 15px; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Student System</h2>
+        <a href="/">Dashboard</a>
+        <form method="post" asp-page="/Index" asp-page-handler="Logout">
+            <button type="submit" class="logout-button" id="logout-button">Cerrar sesión</button>
+        </form>
+    </aside>
+    <main>
+        <section class="details-card">
+            <h1>Student Details</h1>
+            @if (Model.Student is null)
+            {
+                <p class="error" id="student-not-found">@Model.ErrorMessage</p>
+            }
+            else
+            {
+                <dl>
+                    <dt>ID</dt><dd id="student-id">@Model.Student.Id</dd>
+                    <dt>First Name</dt><dd id="student-first-name">@Model.Student.FirstName</dd>
+                    <dt>Last Name</dt><dd id="student-last-name">@Model.Student.LastName</dd>
+                    <dt>Enrollment Number</dt><dd id="student-enrollment">@Model.Student.EnrollmentNumber</dd>
+                    <dt>Email</dt><dd id="student-email">@Model.Student.Email</dd>
+                    <dt>Career</dt><dd id="student-career">@Model.Student.Career</dd>
+                </dl>
+            }
+            <a href="/" class="back" id="back-to-list">Volver a la lista</a>
+        </section>
+    </main>
+</body>
+</html>

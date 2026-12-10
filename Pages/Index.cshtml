@@ -44,6 +44,17 @@
                 background: #1e3a8a;
             }
 
+        .logout-button {
+            width: 100%;
+            color: white;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #b91c1c;
+            text-align: left;
+            cursor: pointer;
+        }
+
         .main {
             margin-left: 240px;
             padding: 35px;
@@ -132,13 +143,24 @@
             padding: 25px;
         }
 
+        .search-control {
+            width: 100%;
+            max-width: 420px;
+            margin: 20px 0 10px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
         .action-buttons {
             display: flex;
             gap: 8px;
         }
 
         .edit-button,
-        .delete-button {
+        .delete-button,
+        .details-button {
             border: none;
             padding: 9px 13px;
             border-radius: 7px;
@@ -150,6 +172,17 @@
 
         .edit-button {
             background: #1e3a8a;
+        }
+
+        .details-button {
+            display: inline-block;
+            padding: 9px 13px;
+            border-radius: 7px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
         }
 
             .edit-button:hover {
@@ -279,6 +312,9 @@
     <aside class="sidebar">
         <h2>Student System</h2>
         <a href="/">Dashboard</a>
+        <form method="post" asp-page="/Index" asp-page-handler="Logout">
+            <button type="submit" class="logout-button" id="logout-button">Cerrar sesión</button>
+        </form>
     </aside>
 
     <main class="main">
@@ -315,10 +351,17 @@
 
             <h2>Registered Students</h2>
 
+            <label for="student-search">Search by name or enrollment number</label>
+            <input type="search"
+                   id="student-search"
+                   class="search-control"
+                   placeholder="Type a name or enrollment number"
+                   autocomplete="off" />
+
             <table>
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th>Enrollment Number</th>
                         <th>First Name</th>
                         <th>Last Name</th>
                         <th>Email</th>
@@ -332,8 +375,10 @@
                     {
                         @foreach (var student in Model.Students)
                         {
-                            <tr>
-                                <td>@student.Id</td>
+                            <tr data-student-row
+                                data-search-name="@($"{student.FirstName} {student.LastName}")"
+                                data-search-enrollment="@student.EnrollmentNumber">
+                                <td>@student.EnrollmentNumber</td>
                                 <td>@student.FirstName</td>
                                 <td>@student.LastName</td>
                                 <td>@student.Email</td>
@@ -341,6 +386,10 @@
 
                                 <td>
                                     <div class="action-buttons">
+
+                                        <a class="details-button"
+                                           id="view-student-@student.Id"
+                                           href="/Students/Details/@student.Id">Ver detalle</a>
 
                                         <button type="button"
                                                 class="edit-button"
@@ -379,11 +428,14 @@
                     else
                     {
                         <tr>
-                            <td colspan="6" class="empty">
-                                No students registered yet.
+                            <td colspan="6" class="empty" id="empty-students-row">
+                                No hay estudiantes registrados
                             </td>
                         </tr>
                     }
+                    <tr id="search-no-results" hidden>
+                        <td colspan="6" class="empty">No se encontraron estudiantes</td>
+                    </tr>
                 </tbody>
             </table>
 
@@ -513,6 +565,29 @@
             document.getElementById("edit-modal")
                 .classList.remove("active");
         }
+
+        const studentSearch = document.getElementById("student-search");
+        const studentRows = Array.from(document.querySelectorAll("tr[data-student-row]"));
+        const noSearchResults = document.getElementById("search-no-results");
+        const emptyStudentsRow = document.getElementById("empty-students-row");
+
+        function filterStudents() {
+            const term = studentSearch.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+
+            studentRows.forEach(function (row) {
+                const searchableText = (row.dataset.searchName + " " + row.dataset.searchEnrollment).toLocaleLowerCase();
+                const matches = searchableText.includes(term);
+                row.hidden = !matches;
+                if (matches) visibleCount++;
+            });
+
+            if (emptyStudentsRow) emptyStudentsRow.hidden = term.length > 0;
+            noSearchResults.hidden = term.length === 0 || visibleCount > 0;
+        }
+
+        studentSearch.addEventListener("input", filterStudents);
+        studentSearch.addEventListener("search", filterStudents);
 
         document.getElementById("edit-modal")
             .addEventListener("click", function (event) {
