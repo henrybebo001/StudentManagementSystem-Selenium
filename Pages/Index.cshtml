@@ -159,7 +159,8 @@
         }
 
         .edit-button,
-        .delete-button {
+        .delete-button,
+        .details-button {
             border: none;
             padding: 9px 13px;
             border-radius: 7px;
@@ -171,6 +172,17 @@
 
         .edit-button {
             background: #1e3a8a;
+        }
+
+        .details-button {
+            display: inline-block;
+            padding: 9px 13px;
+            border-radius: 7px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
         }
 
             .edit-button:hover {
@@ -374,6 +386,10 @@
 
                                 <td>
                                     <div class="action-buttons">
+
+                                        <a class="details-button"
+                                           id="view-student-@student.Id"
+                                           href="/Students/Details/@student.Id">Ver detalle</a>
 
                                         <button type="button"
                                                 class="edit-button"
