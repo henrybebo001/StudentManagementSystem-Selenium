@@ -571,7 +571,7 @@
         const noSearchResults = document.getElementById("search-no-results");
         const emptyStudentsRow = document.getElementById("empty-students-row");
 
-        studentSearch.addEventListener("input", function () {
+        function filterStudents() {
             const term = studentSearch.value.trim().toLocaleLowerCase();
             let visibleCount = 0;
 
@@ -584,7 +584,10 @@
 
             if (emptyStudentsRow) emptyStudentsRow.hidden = term.length > 0;
             noSearchResults.hidden = term.length === 0 || visibleCount > 0;
-        });
+        }
+
+        studentSearch.addEventListener("input", filterStudents);
+        studentSearch.addEventListener("search", filterStudents);
 
         document.getElementById("edit-modal")
             .addEventListener("click", function (event) {

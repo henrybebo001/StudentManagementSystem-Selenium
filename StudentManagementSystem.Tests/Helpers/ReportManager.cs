@@ -9,8 +9,9 @@ public static class ReportManager
     private static ExtentReports? _report;
     public static void Start()
     {
-        Directory.CreateDirectory(Path.Combine(ProjectRoot, "Reports"));
-        var spark = new ExtentSparkReporter(Path.Combine(ProjectRoot, "Reports", "TestReport.html"));
+        var reportDirectory = Path.Combine(ProjectRoot, "evidence", "report");
+        Directory.CreateDirectory(reportDirectory);
+        var spark = new ExtentSparkReporter(Path.Combine(reportDirectory, "TestReport.html"));
         _report = new ExtentReports();
         _report.AttachReporter(spark);
     }
@@ -24,9 +25,9 @@ public static class ReportManager
             if (outcome == "Passed") test.Pass("Prueba aprobada");
             else if (outcome == "Skipped") test.Skip("Prueba omitida");
             else test.Fail("Resultado: " + outcome);
-            if (screenshot is not null && File.Exists(screenshot)) test.AddScreenCaptureFromPath(Path.GetRelativePath(Path.Combine(ProjectRoot, "Reports"), screenshot));
+            if (screenshot is not null && File.Exists(screenshot)) test.AddScreenCaptureFromPath(Path.GetRelativePath(Path.Combine(ProjectRoot, "evidence", "report"), screenshot));
         }
     }
     public static void Flush() => _report?.Flush();
-    private static string ProjectRoot => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
+    private static string ProjectRoot => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", ".."));
 }

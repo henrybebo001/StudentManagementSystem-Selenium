@@ -1,0 +1,1754 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+ <title></title>
+ <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c439bdbc7bade3d85af3b90e9e69c30ebc87445f/commons/img/logo.png">
+ <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c439bdbc7bade3d85af3b90e9e69c30ebc87445f/commons/img/logo.png">
+ <link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@78fa5a2421587b8228150e93142e5ba97178e85b/spark/css/spark-style.css" rel="stylesheet" />
+ <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+ <script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@78fa5a2421587b8228150e93142e5ba97178e85b/spark/js/jsontree.js"></script>
+ <style></style>
+</head>
+<body class="spa  standard">
+ <div class="app">
+  <div class="layout">
+   <div class="header navbar">
+ <div class="vheader">
+  <div class="nav-logo">
+   <a href="#">
+	 <div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c43b89d03a7c43dae8bb8f0f078bad1997af6b3b/commons/img/logo.png')"></div>
+   </a>
+  </div>
+  <ul class="nav-left">
+   <li class="search-box">
+	<a class="search-toggle" href="#"><i class="search-icon fa fa-search"></i><i class="search-icon-close fa fa-close"></i></a>
+   </li>
+   <li class="search-input">
+    <input id="search-tests" class="form-control" type="text" placeholder="Search...">
+   </li>
+  </ul>
+  <ul class="nav-right">
+   <li class="m-r-10"><a href="#"><span class="badge badge-primary"></span></a></li>
+   <li class="m-r-10">
+    <a href="#"><span class="badge badge-primary">10/12/26 10:48:56 a. m.</span></a>
+   </li>
+  </ul>
+ </div>
+</div>
+   <div class="side-nav">
+ <div class="side-nav-inner">
+  <ul class="side-nav-menu">
+   <li class="nav-item dropdown" onclick="toggleView('test-view')">
+    <a id="nav-test" class="dropdown-toggle" href="#">
+     <span class="ico"><i class="fa fa-list"></i></span>
+    </a>
+   </li>
+    <li class="nav-item dropdown" onclick="toggleView('category-view')">
+     <a id="nav-category" class="dropdown-toggle" href="#">
+      <span class="ico"><i class="fa fa-tag"></i></span>
+     </a>
+    </li>
+   <li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+    <a id="nav-dashboard" class="dropdown-toggle" href="#">
+     <span class="ico"><i class="fa fa-bar-chart"></i></span>
+    </a>
+   </li>
+  </ul>
+ </div>
+</div>
+
+   <div class="vcontainer">
+    <div class="main-content">
+     
+
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+      <ul class="tools pull-left">
+        <li><a href="#"><span class="font-size-14">Tests</span></a></li>
+      </ul>
+      <ul class="tools text-right">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+          <ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+ <a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>             <div class="dropdown-divider"></div>
+            <a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+          <ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+ <a class="dropdown-item" href="#">SS-12</a>  <a class="dropdown-item" href="#">SS-11</a>  <a class="dropdown-item" href="#">SS-3</a>  <a class="dropdown-item" href="#">SS-2</a>  <a class="dropdown-item" href="#">SS-10</a>  <a class="dropdown-item" href="#">SS-8</a>  <a class="dropdown-item" href="#">SS-5</a>  <a class="dropdown-item" href="#">SS-4</a>  <a class="dropdown-item" href="#">SS-9</a>  <a class="dropdown-item" href="#">SS-1</a>           </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item" status="pass" test-id="1"
+          author=""
+          tag="SS-1 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_01_LoginValido_AbreDashboardConControlesVisibles</p>
+            <p class="text-sm">
+              <span>10:48:58 a. m.</span> / <span>8.37 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_01_LoginValido_AbreDashboardConControlesVisibles</h5>
+                  <span class='badge badge-success'>10/12/26 10:48:58 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:48:58 a. m.</span>
+                  <span class='badge badge-default'>8.37 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-1</span> </div>  <div class="m-t-10 m-l-5">SS-1 | TC-SS-01 | Login válido, controles visibles y contraseña oculta | Duración: 00:00:02.422</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\LoginTests\TC_SS_01_LoginValido_AbreDashboardConControlesVisibles_20261210_104858.png' src="..\screenshots\LoginTests\TC_SS_01_LoginValido_AbreDashboardConControlesVisibles_20261210_104858.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:48:58</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="2"
+          author=""
+          tag="SS-2 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_02_CredencialesInvalidas_MuestraErrorYConservaCampos</p>
+            <p class="text-sm">
+              <span>10:49:00 a. m.</span> / <span>0.08 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_02_CredencialesInvalidas_MuestraErrorYConservaCampos</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:00 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:00 a. m.</span>
+                  <span class='badge badge-default'>0.08 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-2</span> </div>  <div class="m-t-10 m-l-5">SS-2 | TC-SS-02 | Credenciales incorrectas permiten reintentar | Duración: 00:00:02.248</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\LoginTests\TC_SS_02_CredencialesInvalidas_MuestraErrorYConservaCampos_20261210_104900.png' src="..\screenshots\LoginTests\TC_SS_02_CredencialesInvalidas_MuestraErrorYConservaCampos_20261210_104900.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:00</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="3"
+          author=""
+          tag="SS-2 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_02_EMPTY_01_CamposVacios_MuestraValidacionRequerida</p>
+            <p class="text-sm">
+              <span>10:49:03 a. m.</span> / <span>0.7 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_02_EMPTY_01_CamposVacios_MuestraValidacionRequerida</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:03 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:03 a. m.</span>
+                  <span class='badge badge-default'>0.7 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-2</span> </div>  <div class="m-t-10 m-l-5">SS-2 | TC-SS-02-EMPTY-01 | Campos vacíos muestran errores obligatorios | Duración: 00:00:02.282</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\LoginTests\TC_SS_02_EMPTY_01_CamposVacios_MuestraValidacionRequerida_20261210_104903.png' src="..\screenshots\LoginTests\TC_SS_02_EMPTY_01_CamposVacios_MuestraValidacionRequerida_20261210_104903.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:03</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="4"
+          author=""
+          tag="SS-2 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_02_EMPTY_02_CamposVacios_NoConcedeAcceso</p>
+            <p class="text-sm">
+              <span>10:49:06 a. m.</span> / <span>0.23 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_02_EMPTY_02_CamposVacios_NoConcedeAcceso</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:06 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:06 a. m.</span>
+                  <span class='badge badge-default'>0.23 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-2</span> </div>  <div class="m-t-10 m-l-5">SS-2 | TC-SS-02-EMPTY-02 | Reintento con campos vacíos permanece en login | Duración: 00:00:02.537</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\LoginTests\TC_SS_02_EMPTY_02_CamposVacios_NoConcedeAcceso_20261210_104906.png' src="..\screenshots\LoginTests\TC_SS_02_EMPTY_02_CamposVacios_NoConcedeAcceso_20261210_104906.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:06</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="5"
+          author=""
+          tag="SS-3 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_03_BOUNDARY_RegistrarValoresLimite_SeGuarda</p>
+            <p class="text-sm">
+              <span>10:49:10 a. m.</span> / <span>0.04 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_03_BOUNDARY_RegistrarValoresLimite_SeGuarda</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:10 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:10 a. m.</span>
+                  <span class='badge badge-default'>0.04 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-3</span> </div>  <div class="m-t-10 m-l-5">SS-3 | TC-SS-03-BOUNDARY | Registrar valores límite permitidos | Duración: 00:00:03.892</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_03_BOUNDARY_RegistrarValoresLimite_SeGuarda_20261210_104910.png' src="..\screenshots\StudentCrudTests\TC_SS_03_BOUNDARY_RegistrarValoresLimite_SeGuarda_20261210_104910.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:10</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="6"
+          author=""
+          tag="SS-3 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_03_RegistrarEstudianteValido_ApareceEnListado</p>
+            <p class="text-sm">
+              <span>10:49:14 a. m.</span> / <span>0.03 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_03_RegistrarEstudianteValido_ApareceEnListado</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:14 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:14 a. m.</span>
+                  <span class='badge badge-default'>0.03 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-3</span> </div>  <div class="m-t-10 m-l-5">SS-3 | TC-SS-03 | Registrar un estudiante válido | Duración: 00:00:04.401</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_03_RegistrarEstudianteValido_ApareceEnListado_20261210_104914.png' src="..\screenshots\StudentCrudTests\TC_SS_03_RegistrarEstudianteValido_ApareceEnListado_20261210_104914.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:14</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="7"
+          author=""
+          tag="SS-4 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_04_BOUNDARY_EditarCarreraDeCienCaracteres_Guarda</p>
+            <p class="text-sm">
+              <span>10:49:19 a. m.</span> / <span>0.04 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_04_BOUNDARY_EditarCarreraDeCienCaracteres_Guarda</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:19 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:19 a. m.</span>
+                  <span class='badge badge-default'>0.04 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=7</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-4</span> </div>  <div class="m-t-10 m-l-5">SS-4 | TC-SS-04-BOUNDARY | Editar carrera con longitud máxima | Duración: 00:00:04.279</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_04_BOUNDARY_EditarCarreraDeCienCaracteres_Guarda_20261210_104919.png' src="..\screenshots\StudentCrudTests\TC_SS_04_BOUNDARY_EditarCarreraDeCienCaracteres_Guarda_20261210_104919.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:19</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="8"
+          author=""
+          tag="SS-4 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_04_EditarEstudiante_ReflejaElCambio</p>
+            <p class="text-sm">
+              <span>10:49:23 a. m.</span> / <span>0.06 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_04_EditarEstudiante_ReflejaElCambio</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:23 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:23 a. m.</span>
+                  <span class='badge badge-default'>0.06 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-4</span> </div>  <div class="m-t-10 m-l-5">SS-4 | TC-SS-04 | Editar un estudiante existente | Duración: 00:00:04.224</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_04_EditarEstudiante_ReflejaElCambio_20261210_104923.png' src="..\screenshots\StudentCrudTests\TC_SS_04_EditarEstudiante_ReflejaElCambio_20261210_104923.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:23</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="9"
+          author=""
+          tag="SS-4 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_04_EMAIL_EditarCorreoInvalido_BloqueaGuardado</p>
+            <p class="text-sm">
+              <span>10:49:28 a. m.</span> / <span>0.03 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_04_EMAIL_EditarCorreoInvalido_BloqueaGuardado</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:28 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:28 a. m.</span>
+                  <span class='badge badge-default'>0.03 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-4</span> </div>  <div class="m-t-10 m-l-5">SS-4 | TC-SS-04-EMAIL | La edición rechaza correo inválido | Duración: 00:00:04.427</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_04_EMAIL_EditarCorreoInvalido_BloqueaGuardado_20261210_104928.png' src="..\screenshots\StudentCrudTests\TC_SS_04_EMAIL_EditarCorreoInvalido_BloqueaGuardado_20261210_104928.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:28</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="10"
+          author=""
+          tag="SS-5 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_05_404_EliminarIdInexistente_NoRompeElDashboard</p>
+            <p class="text-sm">
+              <span>10:49:31 a. m.</span> / <span>0.03 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_05_404_EliminarIdInexistente_NoRompeElDashboard</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:31 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:31 a. m.</span>
+                  <span class='badge badge-default'>0.03 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=10</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-5</span> </div>  <div class="m-t-10 m-l-5">SS-5 | TC-SS-05-404 | Eliminar un ID inexistente conserva el dashboard | Duración: 00:00:02.987</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_05_404_EliminarIdInexistente_NoRompeElDashboard_20261210_104931.png' src="..\screenshots\StudentCrudTests\TC_SS_05_404_EliminarIdInexistente_NoRompeElDashboard_20261210_104931.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:31</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="11"
+          author=""
+          tag="SS-5 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_05_CLEANUP_EliminarRegistroPropio_Desaparece</p>
+            <p class="text-sm">
+              <span>10:49:35 a. m.</span> / <span>0.09 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_05_CLEANUP_EliminarRegistroPropio_Desaparece</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:35 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:35 a. m.</span>
+                  <span class='badge badge-default'>0.09 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=11</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-5</span> </div>  <div class="m-t-10 m-l-5">SS-5 | TC-SS-05-CLEANUP | Eliminar el registro creado por el caso | Duración: 00:00:04.177</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_05_CLEANUP_EliminarRegistroPropio_Desaparece_20261210_104935.png' src="..\screenshots\StudentCrudTests\TC_SS_05_CLEANUP_EliminarRegistroPropio_Desaparece_20261210_104935.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:35</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="12"
+          author=""
+          tag="SS-5 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_05_EliminarEstudiante_DesapareceDelListado</p>
+            <p class="text-sm">
+              <span>10:49:39 a. m.</span> / <span>0.36 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_05_EliminarEstudiante_DesapareceDelListado</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:39 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:39 a. m.</span>
+                  <span class='badge badge-default'>0.36 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=12</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-5</span> </div>  <div class="m-t-10 m-l-5">SS-5 | TC-SS-05 | Eliminar un estudiante | Duración: 00:00:03.801</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_05_EliminarEstudiante_DesapareceDelListado_20261210_104939.png' src="..\screenshots\StudentCrudTests\TC_SS_05_EliminarEstudiante_DesapareceDelListado_20261210_104939.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:39</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="13"
+          author=""
+          tag="SS-8 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_08_ListarEstudiantes_MuestraDatosYAcciones</p>
+            <p class="text-sm">
+              <span>10:49:45 a. m.</span> / <span>0.04 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_08_ListarEstudiantes_MuestraDatosYAcciones</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:45 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:45 a. m.</span>
+                  <span class='badge badge-default'>0.04 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=13</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-8</span> </div>  <div class="m-t-10 m-l-5">SS-8 | TC-SS-08 | Listar estudiante con datos y acciones | Duración: 00:00:05.831</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_08_ListarEstudiantes_MuestraDatosYAcciones_20261210_104945.png' src="..\screenshots\StudentCrudTests\TC_SS_08_ListarEstudiantes_MuestraDatosYAcciones_20261210_104945.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:45</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="14"
+          author=""
+          tag="SS-9 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_09_02_BuscarSinCoincidencias_MuestraMensajeYAlLimpiarRestauraLista</p>
+            <p class="text-sm">
+              <span>10:49:51 a. m.</span> / <span>0.06 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_09_02_BuscarSinCoincidencias_MuestraMensajeYAlLimpiarRestauraLista</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:51 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:51 a. m.</span>
+                  <span class='badge badge-default'>0.06 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=14</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-9</span> </div>  <div class="m-t-10 m-l-5">SS-9 | TC-SS-09-02 | Buscar sin resultados y restaurar lista | Duración: 00:00:05.898</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_09_02_BuscarSinCoincidencias_MuestraMensajeYAlLimpiarRestauraLista_20261210_104951.png' src="..\screenshots\StudentCrudTests\TC_SS_09_02_BuscarSinCoincidencias_MuestraMensajeYAlLimpiarRestauraLista_20261210_104951.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:51</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="15"
+          author=""
+          tag="SS-9 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_09_BuscarParcialIgnoraMayusculas_YFiltraPorMatricula</p>
+            <p class="text-sm">
+              <span>10:49:59 a. m.</span> / <span>0.04 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_09_BuscarParcialIgnoraMayusculas_YFiltraPorMatricula</h5>
+                  <span class='badge badge-success'>10/12/26 10:49:59 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:49:59 a. m.</span>
+                  <span class='badge badge-default'>0.04 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=15</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-9</span> </div>  <div class="m-t-10 m-l-5">SS-9 | TC-SS-09 | Buscar por texto parcial, sin distinguir mayúsculas, y por matrícula | Duración: 00:00:07.794</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_09_BuscarParcialIgnoraMayusculas_YFiltraPorMatricula_20261210_104959.png' src="..\screenshots\StudentCrudTests\TC_SS_09_BuscarParcialIgnoraMayusculas_YFiltraPorMatricula_20261210_104959.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:49:59</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="16"
+          author=""
+          tag="SS-10 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_10_01_CampoObligatorioVacio_MuestraErrorYConservaDatos</p>
+            <p class="text-sm">
+              <span>10:50:03 a. m.</span> / <span>0.03 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_10_01_CampoObligatorioVacio_MuestraErrorYConservaDatos</h5>
+                  <span class='badge badge-success'>10/12/26 10:50:03 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:50:03 a. m.</span>
+                  <span class='badge badge-default'>0.03 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=16</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-10</span> </div>  <div class="m-t-10 m-l-5">SS-10 | TC-SS-10-01 | Campo obligatorio vacío conserva los datos | Duración: 00:00:03.264</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_10_01_CampoObligatorioVacio_MuestraErrorYConservaDatos_20261210_105003.png' src="..\screenshots\StudentCrudTests\TC_SS_10_01_CampoObligatorioVacio_MuestraErrorYConservaDatos_20261210_105003.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:50:03</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="17"
+          author=""
+          tag="SS-10 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_10_02_RegistrarCorreoInvalido_MuestraErrorYConservaDatos</p>
+            <p class="text-sm">
+              <span>10:50:06 a. m.</span> / <span>0.03 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_10_02_RegistrarCorreoInvalido_MuestraErrorYConservaDatos</h5>
+                  <span class='badge badge-success'>10/12/26 10:50:06 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:50:06 a. m.</span>
+                  <span class='badge badge-default'>0.03 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=17</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-10</span> </div>  <div class="m-t-10 m-l-5">SS-10 | TC-SS-10-02 | Correo inválido al registrar conserva el formulario | Duración: 00:00:03.080</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_10_02_RegistrarCorreoInvalido_MuestraErrorYConservaDatos_20261210_105006.png' src="..\screenshots\StudentCrudTests\TC_SS_10_02_RegistrarCorreoInvalido_MuestraErrorYConservaDatos_20261210_105006.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:50:06</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="18"
+          author=""
+          tag="SS-10 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_10_03_RegistrarMatriculaDuplicada_MuestraError</p>
+            <p class="text-sm">
+              <span>10:50:11 a. m.</span> / <span>0.03 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_10_03_RegistrarMatriculaDuplicada_MuestraError</h5>
+                  <span class='badge badge-success'>10/12/26 10:50:11 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:50:11 a. m.</span>
+                  <span class='badge badge-default'>0.03 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=18</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-10</span> </div>  <div class="m-t-10 m-l-5">SS-10 | TC-SS-10-03 | Matrícula duplicada es rechazada | Duración: 00:00:04.918</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_10_03_RegistrarMatriculaDuplicada_MuestraError_20261210_105011.png' src="..\screenshots\StudentCrudTests\TC_SS_10_03_RegistrarMatriculaDuplicada_MuestraError_20261210_105011.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:50:11</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="19"
+          author=""
+          tag="SS-11 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_11_CerrarSesion_BloqueaAccesoDirectoYAtras</p>
+            <p class="text-sm">
+              <span>10:50:17 a. m.</span> / <span>0.04 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_11_CerrarSesion_BloqueaAccesoDirectoYAtras</h5>
+                  <span class='badge badge-success'>10/12/26 10:50:17 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:50:17 a. m.</span>
+                  <span class='badge badge-default'>0.04 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=19</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-11</span> </div>  <div class="m-t-10 m-l-5">SS-11 | TC-SS-11 | Cerrar sesión, bloquear URL directa y navegación Atrás | Duración: 00:00:05.616</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_11_CerrarSesion_BloqueaAccesoDirectoYAtras_20261210_105017.png' src="..\screenshots\StudentCrudTests\TC_SS_11_CerrarSesion_BloqueaAccesoDirectoYAtras_20261210_105017.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:50:17</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="20"
+          author=""
+          tag="SS-12 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_12_404_DetalleIdInexistente_MuestraErrorSinRomperLaApp</p>
+            <p class="text-sm">
+              <span>10:50:19 a. m.</span> / <span>0.02 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_12_404_DetalleIdInexistente_MuestraErrorSinRomperLaApp</h5>
+                  <span class='badge badge-success'>10/12/26 10:50:19 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:50:19 a. m.</span>
+                  <span class='badge badge-default'>0.02 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=20</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-12</span> </div>  <div class="m-t-10 m-l-5">SS-12 | TC-SS-12-404 | ID inexistente muestra error controlado | Duración: 00:00:02.414</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_12_404_DetalleIdInexistente_MuestraErrorSinRomperLaApp_20261210_105019.png' src="..\screenshots\StudentCrudTests\TC_SS_12_404_DetalleIdInexistente_MuestraErrorSinRomperLaApp_20261210_105019.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:50:19</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="21"
+          author=""
+          tag="SS-12 "
+          device="">
+          <div class="test-detail">
+            <p class="name">TC_SS_12_VerDetalle_MuestraTodosLosDatosYPermiteVolver</p>
+            <p class="text-sm">
+              <span>10:50:25 a. m.</span> / <span>0.07 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TC_SS_12_VerDetalle_MuestraTodosLosDatosYPermiteVolver</h5>
+                  <span class='badge badge-success'>10/12/26 10:50:25 a. m.</span>
+                  <span class='badge badge-danger'>10/12/26 10:50:25 a. m.</span>
+                  <span class='badge badge-default'>0.07 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=21</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> SS-12</span> </div>  <div class="m-t-10 m-l-5">SS-12 | TC-SS-12 | Consultar detalle y volver al listado | Duración: 00:00:05.214</div>               </div>
+            </div>
+
+
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='..\screenshots\StudentCrudTests\TC_SS_12_VerDetalle_MuestraTodosLosDatosYPermiteVolver_20261210_105025.png' src="..\screenshots\StudentCrudTests\TC_SS_12_VerDetalle_MuestraTodosLosDatosYPermiteVolver_20261210_105025.png">
+  </div>
+ </div>
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>dic 10, 2026 10:50:25</td>
+        <td>
+Prueba aprobada        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="test-content scrollable">
+    <div class="test-content-tools">
+      <ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+    </div>
+    <div class="test-content-detail"><div class="detail-body"></div></div>
+  </div>
+</div>
+
+
+<div class="test-wrapper row view category-view attributes-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+      <ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+      <ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">10</span></a></li></ul>
+    </div>
+    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>2</span>             </span>
+            <p class="name">SS-12</p>
+            <p class="duration text-sm">2 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-12</h4>
+ <span status="pass" class='badge log pass-bg'>2 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:50:19 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='20' id='20'>TC_SS_12_404_DetalleIdInexistente_MuestraErrorSinRomperLaApp</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:50:25 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='21' id='21'>TC_SS_12_VerDetalle_MuestraTodosLosDatosYPermiteVolver</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>1</span>             </span>
+            <p class="name">SS-11</p>
+            <p class="duration text-sm">1 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-11</h4>
+ <span status="pass" class='badge log pass-bg'>1 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:50:17 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='19' id='19'>TC_SS_11_CerrarSesion_BloqueaAccesoDirectoYAtras</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>2</span>             </span>
+            <p class="name">SS-3</p>
+            <p class="duration text-sm">2 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-3</h4>
+ <span status="pass" class='badge log pass-bg'>2 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:10 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='5' id='5'>TC_SS_03_BOUNDARY_RegistrarValoresLimite_SeGuarda</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:14 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='6' id='6'>TC_SS_03_RegistrarEstudianteValido_ApareceEnListado</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>3</span>             </span>
+            <p class="name">SS-2</p>
+            <p class="duration text-sm">3 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-2</h4>
+ <span status="pass" class='badge log pass-bg'>3 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:00 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='2' id='2'>TC_SS_02_CredencialesInvalidas_MuestraErrorYConservaCampos</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:03 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='3' id='3'>TC_SS_02_EMPTY_01_CamposVacios_MuestraValidacionRequerida</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:06 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='4' id='4'>TC_SS_02_EMPTY_02_CamposVacios_NoConcedeAcceso</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>3</span>             </span>
+            <p class="name">SS-10</p>
+            <p class="duration text-sm">3 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-10</h4>
+ <span status="pass" class='badge log pass-bg'>3 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:50:03 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='16' id='16'>TC_SS_10_01_CampoObligatorioVacio_MuestraErrorYConservaDatos</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:50:06 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='17' id='17'>TC_SS_10_02_RegistrarCorreoInvalido_MuestraErrorYConservaDatos</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:50:11 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='18' id='18'>TC_SS_10_03_RegistrarMatriculaDuplicada_MuestraError</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>1</span>             </span>
+            <p class="name">SS-8</p>
+            <p class="duration text-sm">1 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-8</h4>
+ <span status="pass" class='badge log pass-bg'>1 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:45 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='13' id='13'>TC_SS_08_ListarEstudiantes_MuestraDatosYAcciones</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>3</span>             </span>
+            <p class="name">SS-5</p>
+            <p class="duration text-sm">3 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-5</h4>
+ <span status="pass" class='badge log pass-bg'>3 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:31 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='10' id='10'>TC_SS_05_404_EliminarIdInexistente_NoRompeElDashboard</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:35 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='11' id='11'>TC_SS_05_CLEANUP_EliminarRegistroPropio_Desaparece</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:39 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='12' id='12'>TC_SS_05_EliminarEstudiante_DesapareceDelListado</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>3</span>             </span>
+            <p class="name">SS-4</p>
+            <p class="duration text-sm">3 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-4</h4>
+ <span status="pass" class='badge log pass-bg'>3 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:19 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='7' id='7'>TC_SS_04_BOUNDARY_EditarCarreraDeCienCaracteres_Guarda</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:23 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='8' id='8'>TC_SS_04_EditarEstudiante_ReflejaElCambio</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:28 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='9' id='9'>TC_SS_04_EMAIL_EditarCorreoInvalido_BloqueaGuardado</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>2</span>             </span>
+            <p class="name">SS-9</p>
+            <p class="duration text-sm">2 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-9</h4>
+ <span status="pass" class='badge log pass-bg'>2 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:51 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='14' id='14'>TC_SS_09_02_BuscarSinCoincidencias_MuestraMensajeYAlLimpiarRestauraLista</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:49:59 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='15' id='15'>TC_SS_09_BuscarParcialIgnoraMayusculas_YFiltraPorMatricula</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>1</span>             </span>
+            <p class="name">SS-1</p>
+            <p class="duration text-sm">1 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>SS-1</h4>
+ <span status="pass" class='badge log pass-bg'>1 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>10:48:58 a. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='1' id='1'>TC_SS_01_LoginValido_AbreDashboardConControlesVisibles</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="test-content scrollable">
+    <div class="test-content-detail">
+      <div class="detail-body"></div>
+    </div>
+  </div>
+</div>
+     
+
+<div class="container-fluid p-4 view dashboard-view">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0">Started</p>
+          <h3>10/12/26 10:48:56 a. m.</h3>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0">Ended</p>
+          <h3>10/12/26 10:50:25 a. m.</h3>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0 text-pass">Tests Passed</p>
+          <h3>21</h3>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0 text-fail">Tests Failed</p>
+          <h3>0</h3>
+      </div></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6 class="card-title">Tests</h6>
+        </div>
+        <div class="card-body">
+          <div class="">
+            <canvas id='parent-analysis' width='115' height='90'></canvas>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><small data-tooltip='1%'>
+            <b>21</b> tests passed
+            </small>
+          </div>
+          <div>
+            <small data-tooltip='0%'><b>0</b> tests failed, 
+            <b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6 class="card-title">Log events</h6>
+        </div>
+        <div class="card-body">
+          <div class="">
+            <canvas id='events-analysis' width='115' height='90'></canvas>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><small data-tooltip='1%'><b>21</b> events passed</small></div>
+          <div>
+            <small data-tooltip='0%'><b>0</b> events failed, 
+            <b data-tooltip='%'>0</b> others
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row"><div class="col-md-12">
+    <div class="card"><div class="card-header"><p>Timeline</p></div>
+      <div class="card-body pt-0"><div>
+        <canvas id="timeline" height="120"></canvas>
+      </div></div>
+    </div>
+  </div></div>
+  <script>
+	var timeline = { "TC_SS_01_LoginValido_AbreDashboardConControlesVisibles":8.3729,"TC_SS_02_CredencialesInvalidas_MuestraErrorYConservaCampos":0.0759,"TC_SS_02_EMPTY_01_CamposVacios_MuestraValidacionRequerida":0.7018,"TC_SS_02_EMPTY_02_CamposVacios_NoConcedeAcceso":0.2337,"TC_SS_03_BOUNDARY_RegistrarValoresLimite_SeGuarda":0.0414,"TC_SS_03_RegistrarEstudianteValido_ApareceEnListado":0.0287,"TC_SS_04_BOUNDARY_EditarCarreraDeCienCaracteres_Guarda":0.0369,"TC_SS_04_EditarEstudiante_ReflejaElCambio":0.0578,"TC_SS_04_EMAIL_EditarCorreoInvalido_BloqueaGuardado":0.0321,"TC_SS_05_404_EliminarIdInexistente_NoRompeElDashboard":0.0263,"TC_SS_05_CLEANUP_EliminarRegistroPropio_Desaparece":0.0897,"TC_SS_05_EliminarEstudiante_DesapareceDelListado":0.3603,"TC_SS_08_ListarEstudiantes_MuestraDatosYAcciones":0.0392,"TC_SS_09_02_BuscarSinCoincidencias_MuestraMensajeYAlLimpiarRestauraLista":0.0616,"TC_SS_09_BuscarParcialIgnoraMayusculas_YFiltraPorMatricula":0.0371,"TC_SS_10_01_CampoObligatorioVacio_MuestraErrorYConservaDatos":0.027,"TC_SS_10_02_RegistrarCorreoInvalido_MuestraErrorYConservaDatos":0.0315,"TC_SS_10_03_RegistrarMatriculaDuplicada_MuestraError":0.0268,"TC_SS_11_CerrarSesion_BloqueaAccesoDirectoYAtras":0.0394,"TC_SS_12_404_DetalleIdInexistente_MuestraErrorSinRomperLaApp":0.0236,"TC_SS_12_VerDetalle_MuestraTodosLosDatosYPermiteVolver":0.0721 };
+  </script>
+  <div class="row">
+    <div class="col-md-4 category-container">
+      <div class="card">
+        <div class="card-header"><p>Tags</p></div>
+        <div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+          <thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+            <tr>
+              <td>SS-12</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-11</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-3</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-2</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-10</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-8</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-5</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-4</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-9</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>SS-1</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var statusGroup = {
+    parentCount: 21,
+    childCount: 0,
+    grandChildCount: 0,
+    eventsCount: 21,
+
+passParent:21,failParent:0,warningParent:0,skipParent:0,    
+passChild:0,failChild:0,warningChild:0,skipChild:0,infoChild:0,    
+passGrandChild:0,failGrandChild:0,warningGrandChild:0,skipGrandChild:0,infoGrandChild:0,    
+passEvents:21,failEvents:0,warningEvents:0,skipEvents:0,infoEvents:0,  };
+</script>
+
+    </div>
+   </div>
+  </div>
+ </div>
+ <script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c439bdbc7bade3d85af3b90e9e69c30ebc87445f/spark/js/spark-script.js"></script>
+<script type='text/javascript'></script>
+</body>
+</html>
