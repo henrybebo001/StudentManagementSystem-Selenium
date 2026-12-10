@@ -126,6 +126,17 @@
             margin-bottom: 20px;
         }
 
+        .input-validation-error {
+            border: 2px solid #dc2626;
+            background: #fef2f2;
+        }
+
+        .field-validation-error {
+            display: block;
+            color: #dc2626;
+            margin-top: 5px;
+        }
+
         @@media (max-width: 700px) {
             .sidebar {
                 width: 100%;
@@ -167,59 +178,64 @@
                 Enter the student's information below.
             </p>
 
-            <form method="post">
+            <form method="post" novalidate>
 
                 @Html.AntiForgeryToken()
 
-                <div class="validation">
-                    @Html.ValidationSummary(false)
+                <div class="validation" id="create-validation-summary">
+                    @Html.ValidationSummary(true)
                 </div>
 
                 <div class="form-group">
                     <label for="FirstName">First Name</label>
-                    <input id="FirstName"
-                           name="Student.FirstName"
-                           value="@Model.Student.FirstName"
+                    <input asp-for="Student.FirstName"
+                           id="FirstName"
+                           class="form-input"
                            required
                            minlength="2"
                            maxlength="50" />
+                    <span asp-validation-for="Student.FirstName" class="field-validation-error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="LastName">Last Name</label>
-                    <input id="LastName"
-                           name="Student.LastName"
-                           value="@Model.Student.LastName"
+                    <input asp-for="Student.LastName"
+                           id="LastName"
+                           class="form-input"
                            required
                            minlength="2"
                            maxlength="50" />
+                    <span asp-validation-for="Student.LastName" class="field-validation-error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="EnrollmentNumber">Enrollment Number</label>
-                    <input id="EnrollmentNumber"
-                           name="Student.EnrollmentNumber"
-                           value="@Model.Student.EnrollmentNumber"
+                    <input asp-for="Student.EnrollmentNumber"
+                           id="EnrollmentNumber"
+                           class="form-input"
                            required
                            maxlength="20" />
+                    <span asp-validation-for="Student.EnrollmentNumber" class="field-validation-error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="Email">Email Address</label>
-                    <input id="Email"
-                           name="Student.Email"
+                    <input asp-for="Student.Email"
+                           id="Email"
+                           class="form-input"
                            type="email"
-                           value="@Model.Student.Email"
                            required />
+                    <span asp-validation-for="Student.Email" class="field-validation-error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="Career">Career</label>
-                    <input id="Career"
-                           name="Student.Career"
-                           value="@Model.Student.Career"
+                    <input asp-for="Student.Career"
+                           id="Career"
+                           class="form-input"
                            required
                            maxlength="100" />
+                    <span asp-validation-for="Student.Career" class="field-validation-error"></span>
                 </div>
 
                 <div class="buttons">

@@ -28,6 +28,20 @@ namespace StudentManagementSystem.Pages
                 return Page();
             }
 
+            var existingStudent = await _studentService.GetStudentByEnrollmentNumber(
+                Student.EnrollmentNumber
+            );
+
+            if (existingStudent != null)
+            {
+                ModelState.AddModelError(
+                    "Student.EnrollmentNumber",
+                    "Enrollment number already exists."
+                );
+
+                return Page();
+            }
+
             try
             {
                 await _studentService.CreateStudent(Student);
