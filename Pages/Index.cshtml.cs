@@ -1,11 +1,14 @@
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using StudentManagementSystem.Models;
 using StudentManagementSystem.Services;
 
 namespace StudentManagementSystem.Pages
 {
+    [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
     public class IndexModel : PageModel
     {
         private readonly IStudentService _studentService;
@@ -63,6 +66,15 @@ namespace StudentManagementSystem.Pages
             }
 
             return RedirectToPage();
+        }
+
+        public async Task<IActionResult> OnPostLogoutAsync()
+        {
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+            Response.Headers.CacheControl = "no-store, no-cache, must-revalidate";
+            return RedirectToPage("/Login");
         }
 
         // Load dashboard information

@@ -44,6 +44,17 @@
                 background: #1e3a8a;
             }
 
+        .logout-button {
+            width: 100%;
+            color: white;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #b91c1c;
+            text-align: left;
+            cursor: pointer;
+        }
+
         .main {
             margin-left: 240px;
             padding: 35px;
@@ -289,6 +300,9 @@
     <aside class="sidebar">
         <h2>Student System</h2>
         <a href="/">Dashboard</a>
+        <form method="post" asp-page="/Index" asp-page-handler="Logout">
+            <button type="submit" class="logout-button" id="logout-button">Cerrar sesión</button>
+        </form>
     </aside>
 
     <main class="main">

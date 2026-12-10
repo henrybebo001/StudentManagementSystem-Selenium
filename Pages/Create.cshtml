@@ -121,6 +121,17 @@
             color: #334155;
         }
 
+        .logout-button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #b91c1c;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+        }
+
         .validation {
             color: #dc2626;
             margin-bottom: 20px;
@@ -166,6 +177,9 @@
         <h2>Student System</h2>
         <a href="/">Dashboard</a>
         <a href="/Create">Register Student</a>
+        <form method="post" asp-page="/Index" asp-page-handler="Logout">
+            <button type="submit" class="logout-button" id="logout-button">Cerrar sesión</button>
+        </form>
     </aside>
 
     <main class="main">

@@ -5,6 +5,7 @@ using StudentManagementSystem.Services;
 
 namespace StudentManagementSystem.Pages
 {
+    [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
     public class CreateModel : PageModel
     {
         private readonly IStudentService _studentService;
