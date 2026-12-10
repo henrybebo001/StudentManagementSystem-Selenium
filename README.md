@@ -170,6 +170,3 @@ El reporte HTML queda en `StudentManagementSystem.Tests/Reports/TestReport.html`
 | SS-4 | Edición válida, correo inválido y carrera de longitud máxima |
 | SS-5 | Eliminación válida, ID inexistente y registro recién creado |
 
-**Enlace Jira:** [Agregar enlace]
-
-**Video de ejecución:** [Agregar enlace]
