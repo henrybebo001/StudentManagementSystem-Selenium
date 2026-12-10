@@ -132,6 +132,16 @@
             padding: 25px;
         }
 
+        .search-control {
+            width: 100%;
+            max-width: 420px;
+            margin: 20px 0 10px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
         .action-buttons {
             display: flex;
             gap: 8px;
@@ -315,6 +325,13 @@
 
             <h2>Registered Students</h2>
 
+            <label for="student-search">Search by name or enrollment number</label>
+            <input type="search"
+                   id="student-search"
+                   class="search-control"
+                   placeholder="Type a name or enrollment number"
+                   autocomplete="off" />
+
             <table>
                 <thead>
                     <tr>
@@ -332,7 +349,9 @@
                     {
                         @foreach (var student in Model.Students)
                         {
-                            <tr>
+                            <tr data-student-row
+                                data-search-name="@($"{student.FirstName} {student.LastName}")"
+                                data-search-enrollment="@student.EnrollmentNumber">
                                 <td>@student.EnrollmentNumber</td>
                                 <td>@student.FirstName</td>
                                 <td>@student.LastName</td>
@@ -379,11 +398,14 @@
                     else
                     {
                         <tr>
-                            <td colspan="6" class="empty">
+                            <td colspan="6" class="empty" id="empty-students-row">
                                 No hay estudiantes registrados
                             </td>
                         </tr>
                     }
+                    <tr id="search-no-results" hidden>
+                        <td colspan="6" class="empty">No se encontraron estudiantes</td>
+                    </tr>
                 </tbody>
             </table>
 
@@ -513,6 +535,26 @@
             document.getElementById("edit-modal")
                 .classList.remove("active");
         }
+
+        const studentSearch = document.getElementById("student-search");
+        const studentRows = Array.from(document.querySelectorAll("tr[data-student-row]"));
+        const noSearchResults = document.getElementById("search-no-results");
+        const emptyStudentsRow = document.getElementById("empty-students-row");
+
+        studentSearch.addEventListener("input", function () {
+            const term = studentSearch.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+
+            studentRows.forEach(function (row) {
+                const searchableText = (row.dataset.searchName + " " + row.dataset.searchEnrollment).toLocaleLowerCase();
+                const matches = searchableText.includes(term);
+                row.hidden = !matches;
+                if (matches) visibleCount++;
+            });
+
+            if (emptyStudentsRow) emptyStudentsRow.hidden = term.length > 0;
+            noSearchResults.hidden = term.length === 0 || visibleCount > 0;
+        });
 
         document.getElementById("edit-modal")
             .addEventListener("click", function (event) {
