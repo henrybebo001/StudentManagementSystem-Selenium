@@ -24,6 +24,36 @@ public sealed class StudentCrudTests : BaseTest
         catch { /* Datos pueden quedar si la base de datos deja de responder. */ }
     }
 
+    [Test, Category("SS-6"), Description("SS-6: Consultar estudiante por matrícula")]
+    public void Consultar_EstudiantePorMatricula_MuestraDatosCorrectos()
+    {
+        Login(); var x = Data(); string? id = null;
+        try
+        {
+            id = Create(x);
+            var page = new StudentsIndexPage(Driver);
+            page.Open(StudentManagementSystem.Tests.Config.TestConfig.BaseUrl);
+            var student = page.GetStudentRowByMatricula(x.enrollment);
+
+            Assert.That(student, Is.Not.Null);
+            Assert.That(student!.Value.name, Is.EqualTo($"{x.first} {x.last}"));
+            Assert.That(student.Value.matricula, Is.EqualTo(x.enrollment));
+            Assert.That(student.Value.email, Is.EqualTo(x.email));
+            Assert.That(student.Value.career, Is.EqualTo(x.career));
+        }
+        finally { Cleanup(id); }
+    }
+
+    [Test, Category("SS-6"), Description("SS-6: Consultar matrícula inexistente")]
+    public void Consultar_MatriculaInexistente_NoEncuentraEstudiante()
+    {
+        Login();
+        var page = new StudentsIndexPage(Driver);
+        page.Open(StudentManagementSystem.Tests.Config.TestConfig.BaseUrl);
+
+        Assert.That(page.GetStudentRowByMatricula("INEXISTENTE-" + Unique()), Is.Null);
+    }
+
     [Test, Category("SS-3"), Description("SS-3: Crear estudiante exitosamente")]
     public void Crear_EstudianteValido_ApareceEnListado()
     {

@@ -58,7 +58,8 @@ namespace StudentManagementSystem.Pages
 
             if (!deleted)
             {
-                return NotFound();
+                await LoadDashboardAsync();
+                return Page();
             }
 
             return RedirectToPage();
